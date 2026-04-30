@@ -1,0 +1,36 @@
+#!/usr/bin/env bash
+# Wrapper: delegates to terraform-provider-uem's list-certificate-authorities tool.
+# Both repos must be checked out under the same parent directory:
+#
+#   Omnissa-IaC/
+#     terraform-provider-uem/   <-- contains the real implementation
+#     terraform-ws1-platform/   <-- this repo
+#
+# Usage: ./scripts/list-certificate-authorities.sh [--env ENV_FILE]
+#
+# Examples:
+#   ./scripts/list-certificate-authorities.sh                 # Use .env
+#   ./scripts/list-certificate-authorities.sh --env .env.prod # Use .env.prod
+
+set -euo pipefail
+
+SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+PLATFORM_REPO_ROOT="$(cd "$SCRIPT_DIR/.." && pwd)"
+PROVIDER_REPO="${PLATFORM_REPO_ROOT}/../terraform-provider-uem"
+TARGET_SCRIPT="$PROVIDER_REPO/scripts/list-certificate-authorities.sh"
+
+if [[ ! -f "$TARGET_SCRIPT" ]]; then
+    echo "Error: Cannot find terraform-provider-uem repo at:"
+    echo "       $PROVIDER_REPO"
+    echo ""
+    echo "Ensure both repos are cloned under the same parent directory:"
+    echo "  <parent>/"
+    echo "    terraform-provider-uem/"
+    echo "    terraform-ws1-platform/"
+    exit 1
+fi
+
+# cd into the provider repo so that common.sh's `git rev-parse --show-toplevel`
+# resolves to terraform-provider-uem (not the caller's repo).
+cd "$PROVIDER_REPO"
+exec "$TARGET_SCRIPT" "$@"
