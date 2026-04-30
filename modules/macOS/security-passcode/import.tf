@@ -7,6 +7,6 @@
 
 import {
   for_each = { for k, v in var.profiles : k => v if v.import_id != null }
-  to       = uem_profile.macos_restrictions[each.key]
+  to       = uem_profile.macos_passcode[each.key]
   id       = each.value.import_id
 }
