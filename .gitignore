@@ -1,0 +1,14 @@
+.env
+*.tfvars
+*.tfstate
+*.tfstate.backup
+.terraform/
+.terraform.lock.hcl
+
+# Certificates and keys — never commit
+*.pfx
+*.p12
+*.key
+*.pem
+certs/
+dev.tfrc
