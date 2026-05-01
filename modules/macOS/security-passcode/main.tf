@@ -10,7 +10,7 @@ resource "uem_profile" "macos_passcode" {
   for_each = var.profiles
 
   name                  = each.value.name
-  description           = "Enforces passcode requirements on macOS devices"
+  description           = each.value.description
   platform              = "AppleOsX"
   org_group_id          = var.org_group_id
   assignment_type       = coalesce(each.value.assignment_type, "Auto")

@@ -7,6 +7,7 @@ variable "profiles" {
   description = "Map of passcode profiles to manage. Key = logical name used as the Terraform resource key."
   type = map(object({
     name                                 = string
+    description                          = optional(string)
     import_id                            = optional(string)       # "<profile_id>:AppleOsX" — null means fresh create
     assignment_type                      = optional(string)       # UEM assignment_type; defaults to "Auto" when null
     assigned_smart_groups                = optional(list(string)) # UEM Smart Group IDs; omit or [] for no assignment via this field
