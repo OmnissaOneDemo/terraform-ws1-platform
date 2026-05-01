@@ -98,8 +98,8 @@ module "credentials-macOS-certificates" {
 # -----------------------------------------------------------------------------
 
 module "apps-macOS-applications" {
-  count  = var.include_macos_apps == true ? 1 : 0
-  source = "./modules/macOS/application"
+  count    = var.include_macos_apps == true ? 1 : 0
+  source   = "./modules/macOS/application"
   mac_apps = var.mac_apps
 
   providers = {

@@ -3,17 +3,17 @@ output "profiles" {
   value = {
     for k, v in uem_profile.macos_gatekeeper : k => {
       # Profile identity
-      id              = v.id
-      name            = v.name
-      uuid            = v.uuid
-      import_id       = "${v.id}:${v.platform}"
-      platform        = v.platform
-      profile_context = v.profile_context
-      org_group_id    = v.org_group_id
-      assignment_type = v.assignment_type
-      profile_scope   = v.profile_scope
-      is_active       = v.is_active
-      description     = v.description
+      id                    = v.id
+      name                  = v.name
+      uuid                  = v.uuid
+      import_id             = "${v.id}:${v.platform}"
+      platform              = v.platform
+      profile_context       = v.profile_context
+      org_group_id          = v.org_group_id
+      assignment_type       = v.assignment_type
+      profile_scope         = v.profile_scope
+      is_active             = v.is_active
+      description           = v.description
       assigned_smart_groups = try(v.assigned_smart_groups, null)
       excluded_smart_groups = try(v.excluded_smart_groups, null)
 

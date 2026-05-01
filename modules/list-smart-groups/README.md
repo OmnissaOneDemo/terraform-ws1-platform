@@ -24,13 +24,13 @@ via `dev_overrides` from the repo-root `dev.tfrc`.)
 ### List all smart groups in an org group
 
 ```bash
-terraform apply -var 'org_group_id=14165'
+terraform apply -var 'org_group_id=12345'
 ```
 
 ### Filter by name
 
 ```bash
-terraform apply -var 'org_group_id=14165' -var 'name_filter=macOS'
+terraform apply -var 'org_group_id=12345' -var 'name_filter=macOS'
 ```
 
 ### Example output
@@ -67,7 +67,7 @@ profiles = {
   }
   basic = {
     name           = "Basic Passcode"
-    excluded_smart_groups = ["44100"]
+    excluded_smart_groups = ["67890"]
   }
   unassigned = {
     name = "No Smart Group"

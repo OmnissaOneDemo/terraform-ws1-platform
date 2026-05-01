@@ -46,13 +46,13 @@ locals {
 resource "uem_profile" "macos_wifi" {
   for_each = local.profiles_resolved
 
-  name            = each.value.name
-  description     = each.value.description
-  platform        = "AppleOsX"
-  org_group_id    = var.org_group_id
-  assignment_type = coalesce(each.value.assignment_type, "Auto")
-  profile_scope   = "Production"
-  is_active       = true
+  name                  = each.value.name
+  description           = each.value.description
+  platform              = "AppleOsX"
+  org_group_id          = var.org_group_id
+  assignment_type       = coalesce(each.value.assignment_type, "Auto")
+  profile_scope         = "Production"
+  is_active             = true
   assigned_smart_groups = length(coalesce(try(each.value.assigned_smart_groups, null), [])) > 0 ? coalesce(try(each.value.assigned_smart_groups, null), []) : null
   excluded_smart_groups = length(coalesce(try(each.value.excluded_smart_groups, null), [])) > 0 ? coalesce(try(each.value.excluded_smart_groups, null), []) : null
 

@@ -14,10 +14,10 @@ variable "profiles" {
   EOT
   type = map(object({
     name                             = string
-    import_id                        = optional(string) # "<profile_id>:AppleOsX"
-    assignment_type                  = optional(string) # UEM assignment_type; defaults to "Auto" when null
-    assigned_smart_groups                = optional(list(string)) # UEM Smart Group IDs; omit or [] for no assignment via this field
-    excluded_smart_groups                = optional(list(string))
+    import_id                        = optional(string)       # "<profile_id>:AppleOsX"
+    assignment_type                  = optional(string)       # UEM assignment_type; defaults to "Auto" when null
+    assigned_smart_groups            = optional(list(string)) # UEM Smart Group IDs; omit or [] for no assignment via this field
+    excluded_smart_groups            = optional(list(string))
     description                      = optional(string)
     allow_auto_unlock                = optional(bool)
     allow_fingerprint_for_unlock     = optional(bool)

@@ -15,12 +15,12 @@ variable "profiles" {
     declaratively (or to create a new profile).
   EOT
   type = map(object({
-    name        = string
-    import_id   = optional(string) # "<profile_id>:AppleOsX" — null means fresh create
-    assignment_type = optional(string) # UEM assignment_type; defaults to "Auto" when null
-    description = optional(string)
-    assigned_smart_groups                = optional(list(string)) # UEM Smart Group IDs; omit or [] for no assignment via this field
-    excluded_smart_groups                = optional(list(string))
+    name                  = string
+    import_id             = optional(string) # "<profile_id>:AppleOsX" — null means fresh create
+    assignment_type       = optional(string) # UEM assignment_type; defaults to "Auto" when null
+    description           = optional(string)
+    assigned_smart_groups = optional(list(string)) # UEM Smart Group IDs; omit or [] for no assignment via this field
+    excluded_smart_groups = optional(list(string))
 
     # NOTE: bool/string fields are intentionally left without defaults. The
     # provider only writes booleans into state when UEM returns true, so

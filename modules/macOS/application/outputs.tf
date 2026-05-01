@@ -3,9 +3,9 @@ output "mac_applications" {
   value = {
     for k, app in uem_mac_application.apps :
     k => {
-      uuid        = app.uuid
-      version     = app.app_version
-      org_group   = app.org_group_id
+      uuid      = app.uuid
+      version   = app.app_version
+      org_group = app.org_group_id
     }
   }
 }

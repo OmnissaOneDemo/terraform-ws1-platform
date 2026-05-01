@@ -1,8 +1,8 @@
 terraform {
   required_providers {
     uem = {
-      source = "registry.terraform.io/omnissa/uem"
-        version = ">= 0.1.0"
+      source  = "registry.terraform.io/omnissa/uem"
+      version = ">= 0.1.0"
     }
   }
 }

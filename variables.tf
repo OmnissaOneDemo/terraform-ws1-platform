@@ -3,7 +3,7 @@
 # -----------------------------------------------------------------------------
 
 variable "uem_instance_url" {
-  description = "Workspace ONE UEM instance URL (e.g. https://cn1506.awmdm.com)"
+  description = "Workspace ONE UEM instance URL (e.g. https://cn1234.awmdm.com)"
   type        = string
 }
 
