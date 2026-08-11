@@ -32,6 +32,12 @@ if [[ ! -f "$TARGET_SCRIPT" ]]; then
     exit 1
 fi
 
+# If no --env argument is provided, check for .env in the platform repo
+ENV_FILE_PATH="$PLATFORM_REPO_ROOT/.env"
+if [[ ! " $* " =~ " --env " ]] && [[ -f "$ENV_FILE_PATH" ]]; then
+    set -- "$@" --env "$ENV_FILE_PATH"
+fi
+
 # cd into the provider repo so that common.sh's `git rev-parse --show-toplevel`
 # resolves to terraform-provider-uem (not the caller's repo).
 cd "$PROVIDER_REPO"
