@@ -1,0 +1,22 @@
+name: Terraform Deploy
+on:
+  push:
+    branches:
+      - main  # Runs instantly when you push straight to your main branch
+
+jobs:
+  terraform-apply:
+    runs-on: ubuntu-latest
+    environment: production  # <-- Tells GitHub to pause and wait for your approval
+    steps:
+      - name: Checkout Repository Code
+        uses: actions/checkout@v4
+
+      - name: Setup HashiCorp Terraform
+        uses: hashicorp/setup-terraform@v3
+
+      - name: Terraform Initialization
+        run: terraform init
+
+      - name: Terraform Apply Execution
+        run: terraform apply -auto-approve
