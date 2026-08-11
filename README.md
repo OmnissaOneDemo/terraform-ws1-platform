@@ -8,7 +8,7 @@ Terraform Registry** — for now it is built locally and loaded via a
 
 ## Getting Started
 
-### PrerequisitesTesting
+### Prerequisites
 
 - Terraform >= 1.0
 - Go (for building the provider)
